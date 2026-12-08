@@ -1,48 +1,11 @@
-# Dar Al-Itqan Real Estate Web Platform (دار الإتقان للعقارات)
+# دار الإتقان — نموذج موقع معهد قرآن ولغة عربية
 
+Static site, no build step. Open `index.html` or serve the folder.
 
-## Visual Preview
+- Arabic-first, RTL (`dir="rtl"`, `lang="ar"`), Arabic-Indic numerals in copy with `<bdi dir="ltr">` on phone numbers and digit groups.
+- Fonts: Amiri (display) + IBM Plex Sans Arabic (UI), loaded from Google Fonts with local Noto Naskh / Noto Sans Arabic fallbacks.
+- No photographs. The hero texture is a CSS data-URI SVG of an eight-point girih star.
+- Booking path: the enrollment form validates client-side, then opens a prefilled WhatsApp message (or a mailto) to the admissions line. No backend needed.
+- Replace before real use: the phone number, email, address, all prices, and the enrollment WhatsApp number in `script.js`.
 
-<div align="center">
-  <img src="docs/images/preview.png" alt="Dar Al-Itqan Educational Management Portal Interface Preview" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />
-</div>
-
-
-Bilingual Arabic right-to-left (RTL) property catalog, corporate showcase, and real estate services web portal.
-
-```mermaid
-graph TD
-    Browser[Client Browser - RTL] --> CDN[Edge CDN / Vercel Ingress]
-    CDN --> Router[Multi-Page Route Controller]
-    Router --> Home[Corporate Homepage & Featured Developments]
-    Router --> Projects[Commercial & Residential Projects]
-    Router --> Properties[Active Listings & Search]
-    Router --> Services[Brokerage & Asset Management]
-    Router --> Contact[Lead Ingestion & Contact Desk]
-```
-
-## Architectural Overview
-
-Dar Al-Itqan is built to provide an institutional-grade digital presence for property developers and real estate brokerages in the Gulf region. It enforces standard Arabic typography hierarchy using Google Fonts Cairo and native Right-to-Left document structure.
-
-### Platform Modules
-
-- **Project Showcase (`projects.html`)**: Commercial and residential architectural development portfolios with structured specifications.
-- **Properties Directory (`properties.html`)**: Filterable real estate catalog with pricing, zoning, and location metadata.
-- **Corporate Services (`services.html`)**: Valuation, facility management, and investment advisory service overviews.
-- **Editorial Hub (`blog.html`)**: Market analysis articles and regulatory updates for prospective investors.
-- **Direct Lead Intake (`contact.html`)**: Unified inquiries desk linking telephone dispatch and property consultation requests.
-
-## Technology Stack
-
-- **Markup**: Semantic HTML5 with native `dir="rtl"` language formatting
-- **Styling**: Modular CSS3 with custom variables, Flexbox layouts, and CSS Grid
-- **Typography**: Cairo typeface (Google Fonts) with full Arabic glyph support
-- **Icons**: FontAwesome 6 icon library
-
-## Local Development
-
-```bash
-# Serve locally using any static web server
-npx serve .
-```
+Demo disclaimer sits in the footer of every page; credit line links to Ziad Taha's portfolio.
